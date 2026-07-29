@@ -3,67 +3,40 @@
 export default function AnimatedOrbs() {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
-      {/* Large blue orb — top left */}
+      {/* Top Left Coral Light Pool */}
       <div
-        className="orb orb-blue"
+        className="orb orb-coral"
         style={{
           width: '500px',
           height: '500px',
           top: '-10%',
-          left: '-5%',
+          left: '-6%',
           animationDelay: '0s',
-          animationDuration: '8s',
-        }}
-      />
-      {/* Teal orb — center right */}
-      <div
-        className="orb orb-teal"
-        style={{
-          width: '400px',
-          height: '400px',
-          top: '30%',
-          right: '-8%',
-          animationDelay: '2s',
-          animationDuration: '10s',
-        }}
-      />
-      {/* Purple orb — bottom left */}
-      <div
-        className="orb orb-purple"
-        style={{
-          width: '350px',
-          height: '350px',
-          bottom: '5%',
-          left: '15%',
-          animationDelay: '4s',
           animationDuration: '12s',
         }}
       />
-      {/* Small blue orb — mid */}
+      {/* Center Right Sky Blue Light Pool */}
       <div
-        className="orb orb-blue"
+        className="orb orb-sky"
         style={{
-          width: '200px',
-          height: '200px',
-          top: '60%',
-          left: '50%',
-          opacity: 0.2,
-          animationDelay: '1s',
-          animationDuration: '9s',
-          animation: 'orbFloatReverse 9s ease-in-out infinite',
+          width: '450px',
+          height: '450px',
+          top: '20%',
+          right: '-8%',
+          animationDelay: '3s',
+          animationDuration: '14s',
         }}
       />
-      {/* Small teal orb — top right */}
+      {/* Mid Left Emerald Light Pool */}
       <div
-        className="orb orb-teal"
+        className="orb orb-emerald"
         style={{
-          width: '250px',
-          height: '250px',
-          top: '10%',
-          right: '25%',
-          opacity: 0.2,
-          animationDelay: '3s',
-          animationDuration: '11s',
+          width: '380px',
+          height: '380px',
+          top: '55%',
+          left: '-4%',
+          animationDelay: '5s',
+          animationDuration: '16s',
         }}
       />
     </div>

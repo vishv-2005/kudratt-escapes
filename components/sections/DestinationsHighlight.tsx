@@ -9,15 +9,16 @@ export default function DestinationsHighlight() {
   const featured = destinations.slice(0, 6)
 
   return (
-    <section className="py-20 relative" id="destinations-highlight">
+    <section className="py-24 relative z-10 bg-white" id="destinations-highlight">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          badge="Destinations"
-          title="Where Will You Go Next?"
-          subtitle="Explore our most popular destinations across India and beyond."
+          badge="Breathtaking Regions"
+          title="Where Will You Escape Next?"
+          subtitle="Discover handpicked regions across the majestic Himalayas, sacred river valleys, and starlit mountain valleys."
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {/* Bento Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
           {featured.map((dest, i) => (
             <motion.div
               key={dest.slug}
@@ -28,23 +29,23 @@ export default function DestinationsHighlight() {
             >
               <Link
                 href={`/tours?destination=${dest.slug}`}
-                className={`group relative block overflow-hidden rounded-2xl ${
-                  i === 0 ? 'md:row-span-2 md:h-full min-h-[280px]' : 'h-[200px] md:h-[220px]'
+                className={`group relative block overflow-hidden rounded-3xl ${
+                  i === 0 ? 'md:row-span-2 md:h-full min-h-[320px]' : 'h-[230px] md:h-[250px]'
                 }`}
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                   style={{ backgroundImage: `url(${dest.image})` }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                <div className="absolute inset-0 border border-white/10 rounded-2xl group-hover:border-white/20 transition-colors" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                <div className="absolute inset-0 border border-slate-200/20 rounded-3xl group-hover:border-orange-400/60 transition-colors duration-300" />
 
-                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
-                  <h3 className="text-white text-lg font-semibold group-hover:text-accent-blue transition-colors">
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <h3 className="text-white text-2xl font-bold font-display group-hover:text-orange-400 transition-colors">
                     {dest.name}
                   </h3>
                   {dest.count > 0 && (
-                    <p className="text-text-secondary text-sm mt-1">
+                    <p className="text-white/90 text-xs font-bold mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/20">
                       {dest.count} package{dest.count > 1 ? 's' : ''} available
                     </p>
                   )}

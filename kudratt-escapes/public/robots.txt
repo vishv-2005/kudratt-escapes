@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://kudrattescapes.com
-
-# Sitemaps
-Sitemap: https://kudrattescapes.com/sitemap.xml

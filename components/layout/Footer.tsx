@@ -1,14 +1,22 @@
 import Link from 'next/link'
-import { Mail, Phone } from 'lucide-react'
+import { Mail, Phone, Compass } from 'lucide-react'
 import { InstagramIcon, LinkedinIcon } from '@/components/ui/Icons'
 
 const quickLinks = [
-  { label: 'Tours', href: '/tours' },
-  { label: 'Pilgrimage', href: '/pilgrimage' },
+  { label: 'Tours & Packages', href: '/tours' },
+  { label: 'Sacred Pilgrimage', href: '/pilgrimage' },
   { label: 'Destinations', href: '/destinations' },
-  { label: 'About Us', href: '/about' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'About Kudratt', href: '/about' },
+  { label: 'Travel Blog', href: '/blog' },
+  { label: 'Contact Us', href: '/contact' },
+]
+
+const popularPackages = [
+  { label: 'Char Dham Yatra 2026', href: '/tours/char-dham-yatra' },
+  { label: 'Spiti Valley Stargazing', href: '/tours/spiti-valley-stargazing' },
+  { label: 'Kashmir Paradise Getaway', href: '/tours/kashmir-getaway' },
+  { label: 'Kedarnath & Tungnath Trek', href: '/tours/kedarnath-tungnath-dham' },
+  { label: 'Dwarka & Somnath Circuit', href: '/tours/dwarka-somnath' },
 ]
 
 const socialLinks = [
@@ -18,19 +26,26 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-bg-base/80 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <footer className="relative border-t border-slate-800 bg-[#0a192f] text-slate-300 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand */}
+          {/* Brand Column */}
           <div className="lg:col-span-1">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="flex items-center gap-2.5 group inline-block">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ea580c] via-[#f97316] to-[#059669] p-0.5 shadow-md">
+                <div className="w-full h-full bg-[#0a192f] rounded-[10px] flex items-center justify-center">
+                  <Compass className="w-5 h-5 text-orange-400" />
+                </div>
+              </div>
               <span className="text-2xl font-bold font-display text-white">
-                Kudratt <span className="text-accent-blue">Escapes</span>
+                Kudratt <span className="gradient-text font-extrabold">Escapes</span>
               </span>
             </Link>
-            <p className="mt-4 text-text-secondary text-sm leading-relaxed">
-              Your trusted travel partner for unforgettable journeys across India and beyond. From sacred pilgrimages to thrilling adventures — we craft experiences that last a lifetime.
+
+            <p className="mt-4 text-slate-400 text-sm leading-relaxed font-normal">
+              Your premier luxury travel partner for unforgettable mountain adventures and sacred pilgrimages across India and beyond.
             </p>
+
             <div className="flex gap-3 mt-6">
               {socialLinks.map((social) => (
                 <a
@@ -38,7 +53,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-text-secondary hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                  className="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-white hover:bg-orange-600 hover:border-orange-500 transition-all duration-300 shadow-sm"
                   aria-label={social.label}
                 >
                   <social.icon className="w-4 h-4" />
@@ -49,16 +64,17 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              Quick Links
+            <h3 className="text-xs font-extrabold text-orange-400 uppercase tracking-widest mb-4">
+              Quick Navigation
             </h3>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-text-secondary text-sm hover:text-accent-blue transition-colors duration-200"
+                    className="text-slate-400 text-sm hover:text-white transition-colors duration-200 flex items-center gap-1.5 font-medium"
                   >
+                    <span className="text-orange-500 text-xs">›</span>
                     {link.label}
                   </Link>
                 </li>
@@ -68,22 +84,17 @@ export default function Footer() {
 
           {/* Popular Packages */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              Popular Packages
+            <h3 className="text-xs font-extrabold text-emerald-400 uppercase tracking-widest mb-4">
+              Featured Escapes
             </h3>
             <ul className="space-y-3">
-              {[
-                { label: 'Char Dham Yatra', href: '/tours/char-dham-yatra' },
-                { label: 'Spiti Valley Stargazing', href: '/tours/spiti-valley-stargazing' },
-                { label: 'Kashmir Getaway', href: '/tours/kashmir-getaway' },
-                { label: 'Kedarnath Trek', href: '/tours/kedarnath-tungnath-dham' },
-                { label: 'Dwarka Somnath', href: '/tours/dwarka-somnath' },
-              ].map((link) => (
+              {popularPackages.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-text-secondary text-sm hover:text-accent-blue transition-colors duration-200"
+                    className="text-slate-400 text-sm hover:text-white transition-colors duration-200 flex items-center gap-1.5 font-medium"
                   >
+                    <span className="text-emerald-500 text-xs">›</span>
                     {link.label}
                   </Link>
                 </li>
@@ -91,22 +102,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Contact Details */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              Get In Touch
+            <h3 className="text-xs font-extrabold text-sky-400 uppercase tracking-widest mb-4">
+              Contact & Bookings
             </h3>
-            <div className="space-y-4">
-              <a href="tel:+919653386936" className="flex items-center gap-3 text-text-secondary text-sm hover:text-white transition-colors">
-                <Phone className="w-4 h-4 text-accent-teal shrink-0" />
+            <div className="space-y-3">
+              <a href="tel:+919653386936" className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 text-slate-200 text-sm hover:text-white hover:border-orange-500 transition-colors font-medium">
+                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
                 +91 96533 86936
               </a>
-              <a href="tel:+919816384897" className="flex items-center gap-3 text-text-secondary text-sm hover:text-white transition-colors">
-                <Phone className="w-4 h-4 text-accent-teal shrink-0" />
+              <a href="tel:+919816384897" className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 text-slate-200 text-sm hover:text-white hover:border-orange-500 transition-colors font-medium">
+                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
                 +91 98163 84897
               </a>
-              <a href="mailto:kudratttravels@gmail.com" className="flex items-center gap-3 text-text-secondary text-sm hover:text-white transition-colors">
-                <Mail className="w-4 h-4 text-accent-blue shrink-0" />
+              <a href="mailto:kudratttravels@gmail.com" className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 text-slate-200 text-sm hover:text-white hover:border-orange-500 transition-colors font-medium">
+                <Mail className="w-4 h-4 text-orange-400 shrink-0" />
                 kudratttravels@gmail.com
               </a>
             </div>
@@ -114,15 +125,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-text-muted text-sm">
-            © 2026 Kudratt Escapes. All rights reserved.
-          </p>
+        <div className="mt-14 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+          <p>© 2026 Kudratt Escapes. Built for Exceptional Travel Experiences.</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="text-text-muted text-sm hover:text-white transition-colors">
+            <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="text-text-muted text-sm hover:text-white transition-colors">
+            <Link href="/terms" className="hover:text-white transition-colors">
               Terms of Service
             </Link>
           </div>

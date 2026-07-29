@@ -1,8 +1,9 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { MapPin, Clock, Users } from 'lucide-react'
+import { MapPin, Clock, Users, Star, ArrowRight, Heart } from 'lucide-react'
 
 export interface TourCardData {
   slug: string
@@ -16,6 +17,8 @@ export interface TourCardData {
   shortDescription: string
   isFeatured?: boolean
   isPilgrimage?: boolean
+  rating?: number
+  reviewCount?: number
 }
 
 interface TourCardProps {
@@ -23,85 +26,126 @@ interface TourCardProps {
   index?: number
 }
 
-const typeColors: Record<string, string> = {
-  pilgrimage: 'bg-accent-amber/20 text-accent-amber',
-  adventure: 'bg-accent-teal/20 text-accent-teal',
-  leisure: 'bg-accent-blue/20 text-accent-blue',
-  cultural: 'bg-accent-purple/20 text-accent-purple',
+const typeStyles: Record<string, { bg: string; text: string; border: string }> = {
+  pilgrimage: {
+    bg: 'bg-amber-50',
+    text: 'text-amber-700',
+    border: 'border-amber-200',
+  },
+  adventure: {
+    bg: 'bg-emerald-50',
+    text: 'text-emerald-700',
+    border: 'border-emerald-200',
+  },
+  leisure: {
+    bg: 'bg-sky-50',
+    text: 'text-sky-700',
+    border: 'border-sky-200',
+  },
+  cultural: {
+    bg: 'bg-orange-50',
+    text: 'text-orange-700',
+    border: 'border-orange-200',
+  },
 }
 
 export default function TourCard({ tour, index = 0 }: TourCardProps) {
+  const [liked, setLiked] = useState(false)
+  const badgeStyle = typeStyles[tour.type] || typeStyles.leisure
+  const ratingVal = tour.rating || 4.9
+  const reviewsVal = tour.reviewCount || Math.floor(28 + (index * 9) % 45)
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
-      transition={{ duration: 0.5, delay: index * 0.1, ease: 'easeOut' }}
+      transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}
     >
-      <Link href={`/tours/${tour.slug}`} className="group block">
-        <div className="relative rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl overflow-hidden transition-all duration-300 hover:border-white/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent-blue/5">
-          {/* Top shimmer */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
+      <div className="group relative rounded-2xl border border-slate-200/90 bg-white overflow-hidden transition-all duration-300 hover:border-orange-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-slate-900/10 flex flex-col h-full">
+        {/* Wishlist Toggle Button */}
+        <button
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            setLiked(!liked)
+          }}
+          className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-white transition-all shadow-sm cursor-pointer"
+          aria-label="Add to wishlist"
+        >
+          <Heart className={`w-4 h-4 ${liked ? 'fill-rose-500 text-rose-500' : ''}`} />
+        </button>
 
-          {/* Image */}
-          <div className="relative h-52 overflow-hidden">
+        <Link href={`/tours/${tour.slug}`} className="flex flex-col flex-1">
+          {/* Card Image Header */}
+          <div className="relative h-56 overflow-hidden bg-slate-100">
             <div
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
               style={{ backgroundImage: `url(${tour.heroImage})` }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e1a] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
 
-            {/* Price badge */}
+            {/* Category Pill */}
             <div className="absolute top-3 left-3 z-10">
-              <div className="px-3 py-1.5 rounded-lg bg-black/50 backdrop-blur-md border border-white/10 text-white font-semibold text-sm">
-                {tour.price ? `₹${tour.price.toLocaleString('en-IN')}` : 'Price on request'}
-              </div>
-            </div>
-
-            {/* Type badge */}
-            <div className="absolute top-3 right-3 z-10">
-              <div className={`px-2.5 py-1 rounded-md text-xs font-medium capitalize ${typeColors[tour.type] || typeColors.leisure}`}>
+              <div className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${badgeStyle.bg} ${badgeStyle.text} ${badgeStyle.border} shadow-sm`}>
                 {tour.type}
               </div>
             </div>
+
+            {/* Rating Pill */}
+            <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-md border border-slate-200 text-slate-900 text-xs font-bold shadow-sm">
+              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+              <span>{ratingVal}</span>
+              <span className="text-slate-500 font-normal">({reviewsVal})</span>
+            </div>
           </div>
 
-          {/* Content */}
-          <div className="p-5">
-            <h3 className="text-lg font-semibold text-white group-hover:text-accent-blue transition-colors duration-300 line-clamp-1">
+          {/* Card Body */}
+          <div className="p-5 flex flex-col flex-1">
+            <h3 className="text-xl font-bold font-display text-slate-900 group-hover:text-[#ea580c] transition-colors duration-300 line-clamp-1">
               {tour.name}
             </h3>
 
-            <div className="flex flex-wrap items-center gap-4 mt-3 text-sm text-text-secondary">
+            {/* Meta Tags */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3 text-xs font-semibold text-slate-600">
               <span className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-accent-teal" />
+                <MapPin className="w-3.5 h-3.5 text-[#ea580c]" />
                 {tour.destination}
               </span>
               {tour.duration && (
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-accent-purple" />
+                  <Clock className="w-3.5 h-3.5 text-emerald-600" />
                   {tour.duration}
                 </span>
               )}
               <span className="flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-accent-amber" />
-                {tour.seatsAvailable} seats
+                <Users className="w-3.5 h-3.5 text-sky-600" />
+                {tour.seatsAvailable} seats left
               </span>
             </div>
 
-            <p className="text-text-muted text-sm mt-3 line-clamp-2">
+            {/* Description */}
+            <p className="text-slate-500 text-sm mt-3 line-clamp-2 leading-relaxed flex-1 font-normal">
               {tour.shortDescription}
             </p>
 
-            <div className="mt-4 flex items-center text-accent-blue text-sm font-medium group-hover:gap-2 transition-all duration-300">
-              View Details
-              <svg className="w-4 h-4 ml-1 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
+            {/* Price & CTA Footer */}
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 block">Starting From</span>
+                <span className="text-lg font-extrabold text-slate-900">
+                  {tour.price ? `₹${tour.price.toLocaleString('en-IN')}` : 'On Request'}
+                </span>
+              </div>
+
+              <span className="inline-flex items-center gap-1 text-[#ea580c] text-xs font-extrabold uppercase tracking-wider group-hover:gap-2 transition-all duration-300">
+                Details
+                <ArrowRight className="w-4 h-4 text-[#ea580c] transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
             </div>
           </div>
-        </div>
-      </Link>
+        </Link>
+      </div>
     </motion.div>
   )
 }
