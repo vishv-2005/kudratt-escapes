@@ -189,3 +189,15 @@ main a.text-link {text-decoration:none;font-size:.9rem;font-weight:650;border-bo
 .library-row {flex-wrap:wrap}.library-row>div:not(.library-tools){flex:1}
 .library-tools {width:100%;justify-content:flex-end}.library-search input{width:100%}
 }
+
+.trip-finder {display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:1rem;align-items:end;margin-top:1rem;padding:1.25rem 1.5rem;background:white;border:1px solid var(--line);border-radius:17px}
+.trip-finder h2 {align-self:center;font-size:clamp(1.5rem,2.5vw,2rem)}
+.trip-finder select {width:100%}
+.region-preview {padding-bottom:clamp(2.5rem,5vw,5rem)}
+.booking-guide {background:#eaf0e8}
+.booking-guide ol {list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:0;margin-top:1.8rem}
+.booking-guide li {border-top:1px solid #abc0b4;padding-top:1.15rem}
+.booking-guide li svg {color:#31695f;margin-bottom:1rem}
+.booking-guide li h3 {font-size:1.25rem}
+@media(max-width:800px){.trip-finder{grid-template-columns:1fr 1fr}.trip-finder h2{grid-column:1/-1}.trip-finder .button{justify-self:start}}
+@media(max-width:540px){.trip-finder,.booking-guide ol{grid-template-columns:1fr}.trip-finder .button{justify-self:stretch}.booking-guide ol{gap:1rem}}
