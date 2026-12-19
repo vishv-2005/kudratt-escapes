@@ -1,5 +1,6 @@
 'use client'
 
+import { sendInquiry } from '@/lib/sendInquiry'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Send, CheckCircle } from 'lucide-react'
@@ -26,6 +27,7 @@ interface BookingModalProps {
 }
 
 export default function BookingModal({ isOpen, onClose, tourName }: BookingModalProps) {
+  const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
@@ -43,20 +45,13 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
 
   const onSubmit = async (data: BookingFormData) => {
     setSubmitting(true)
+    setError('')
     try {
-      const res = await fetch('/api/booking', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-      if (res.ok) {
-        setSubmitted(true)
-        reset()
-      }
-    } catch {
-      // Fallback — show success anyway (data logged server-side)
+      await sendInquiry(data)
       setSubmitted(true)
       reset()
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Please try again.')
     } finally {
       setSubmitting(false)
     }
@@ -68,7 +63,7 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
   }
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-accent-blue/50 focus:ring-1 focus:ring-accent-blue/25 transition-all'
+    'w-full px-4 py-3 rounded-xl bg-white/5 border border-slate-200 text-slate-900 placeholder-slate-500 text-sm focus:outline-none focus:border-accent-blue/50 focus:ring-1 focus:ring-accent-blue/25 transition-all'
 
   return (
     <AnimatePresence>
@@ -91,7 +86,7 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="relative w-full max-w-lg rounded-2xl border border-white/10 bg-bg-base/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
+              className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-bg-base/95 backdrop-blur-2xl shadow-2xl max-h-[90dvh] overflow-y-auto"
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
@@ -104,7 +99,7 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
               {/* Close */}
               <button
                 onClick={handleClose}
-                className="absolute top-4 right-4 p-2 rounded-lg text-text-muted hover:text-white hover:bg-white/10 transition-colors z-10"
+                className="absolute top-4 right-4 p-2 rounded-lg text-text-muted hover:text-slate-900 hover:bg-white/10 transition-colors z-10"
                 aria-label="Close booking modal"
               >
                 <X className="w-5 h-5" />
@@ -121,11 +116,11 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
                     <div className="w-16 h-16 rounded-full bg-accent-teal/10 flex items-center justify-center mx-auto mb-4">
                       <CheckCircle className="w-8 h-8 text-accent-teal" />
                     </div>
-                    <h3 className="text-xl font-bold text-white font-display mb-2">
+                    <h3 className="text-xl font-bold text-slate-900 font-display mb-2">
                       Inquiry Sent!
                     </h3>
                     <p className="text-text-secondary text-sm mb-6">
-                      Thank you! Our team will contact you within 24 hours to finalize your trip.
+                      Thank you! Our team will contact you to finalize your trip.
                     </p>
                     <button
                       onClick={handleClose}
@@ -137,11 +132,11 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
                 ) : (
                   /* Form */
                   <>
-                    <h3 className="text-xl font-bold text-white font-display mb-1">
+                    <h3 className="text-xl font-bold text-slate-900 font-display mb-1">
                       Book Your Trip
                     </h3>
                     <p className="text-text-secondary text-sm mb-6">
-                      Fill in your details and we&apos;ll get back to you within 24 hours.
+                      Fill in your details and we&apos;ll get back to you.
                     </p>
 
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -154,7 +149,7 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
                             id="booking-name"
                           />
                           {errors.name && (
-                            <p className="mt-1 text-xs text-red-400">{errors.name.message}</p>
+                            <p className="mt-1 text-xs text-red-700">{errors.name.message}</p>
                           )}
                         </div>
                         <div>
@@ -166,7 +161,7 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
                             id="booking-email"
                           />
                           {errors.email && (
-                            <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>
+                            <p className="mt-1 text-xs text-red-700">{errors.email.message}</p>
                           )}
                         </div>
                       </div>
@@ -181,7 +176,7 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
                             id="booking-phone"
                           />
                           {errors.phone && (
-                            <p className="mt-1 text-xs text-red-400">{errors.phone.message}</p>
+                            <p className="mt-1 text-xs text-red-700">{errors.phone.message}</p>
                           )}
                         </div>
                         <input
@@ -216,12 +211,13 @@ export default function BookingModal({ isOpen, onClose, tourName }: BookingModal
 
                       <textarea
                         {...register('specialRequests')}
-                        placeholder="Special Requests (optional)"
+                        placeholder="Where would you like to go? Add dates, budget or requests."
                         rows={3}
                         className={inputClass}
                         id="booking-requests"
                       />
 
+                      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                       <button
                         type="submit"
                         disabled={submitting}

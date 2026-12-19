@@ -3,9 +3,10 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { destinations } from '@/lib/tourData'
+import { useDestinations } from '@/components/TourCatalog'
 
 export default function DestinationsHighlight() {
+  const destinations = useDestinations()
   const featured = destinations.slice(0, 6)
 
   return (
@@ -22,7 +23,7 @@ export default function DestinationsHighlight() {
           {featured.map((dest, i) => (
             <motion.div
               key={dest.slug}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}

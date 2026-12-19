@@ -81,6 +81,7 @@ const tourPackage = {
       type: 'array',
       of: [{ type: 'block' }],
     },
+    { name: 'itineraryFile', title: 'Downloadable itinerary (PDF)', type: 'file', options: { accept: 'application/pdf' } },
     {
       name: 'itinerary',
       title: 'Itinerary',
@@ -110,9 +111,9 @@ const tourPackage = {
     },
     {
       name: 'isFeatured',
-      title: 'Featured Package',
+      title: 'Show on the home page',
       type: 'boolean',
-      initialValue: false,
+      initialValue: true,
     },
     {
       name: 'isPilgrimage',

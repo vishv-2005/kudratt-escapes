@@ -1,48 +1,18 @@
-import { NextResponse } from 'next/server'
+import { createClient } from '@supabase/supabase-js'
+import { z } from 'zod'
+import { saveLocally } from '@/lib/local-submissions'
 
 export async function POST(request: Request) {
+  const body = await request.json().catch(() => null)
+  const result = z.string().trim().toLowerCase().email().max(254).safeParse(body?.email)
+  if (!result.success) return Response.json({ error: 'Enter a valid email.' }, { status: 400 })
+  const record = { email: result.data, subscribed_at: new Date().toISOString() }
   try {
-    const body = await request.json()
-    const { email } = body
-
-    if (!email || !email.includes('@')) {
-      return NextResponse.json({ error: 'Valid email is required' }, { status: 400 })
-    }
-
-    console.log('📧 Newsletter signup:', { email, timestamp: new Date().toISOString() })
-
-    // Try Supabase if configured
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-    if (supabaseUrl && supabaseKey) {
-      try {
-        const { createClient } = await import('@supabase/supabase-js')
-        const supabase = createClient(supabaseUrl, supabaseKey)
-
-        // Check for duplicate
-        const { data: existing } = await supabase
-          .from('newsletter_subscribers')
-          .select('email')
-          .eq('email', email)
-          .single()
-
-        if (existing) {
-          return NextResponse.json({ success: true, message: 'Already subscribed' })
-        }
-
-        await supabase.from('newsletter_subscribers').insert({
-          email,
-          subscribed_at: new Date().toISOString(),
-        })
-      } catch (dbError) {
-        console.warn('Supabase insert failed (continuing):', dbError)
-      }
-    }
-
-    return NextResponse.json({ success: true, message: 'Subscribed successfully' })
-  } catch (error) {
-    console.error('Newsletter API error:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
+    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
+      const { error } = await db.from('newsletter_subscribers').insert(record)
+      if (!error || error.code === '23505') return Response.json({ success: true })
+    } else if (await saveLocally('newsletter', record)) return Response.json({ success: true })
+  } catch { /* Report delivery failure. */ }
+  return Response.json({ error: 'Subscription unavailable.' }, { status: 503 })
 }

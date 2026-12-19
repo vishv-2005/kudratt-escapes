@@ -7,6 +7,6 @@ module.exports = {
       { userAgent: '*', allow: '/' },
     ],
   },
-  exclude: ['/api/*', '/studio/*'],
+  exclude: ['/api/*', '/studio/*', '/owner'],
   generateIndexSitemap: false,
 }

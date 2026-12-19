@@ -1,5 +1,6 @@
 'use client'
 
+import { useTours, useDestinations } from '@/components/TourCatalog'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import GlassButton from '@/components/ui/GlassButton'
@@ -12,14 +13,9 @@ const stats = [
   { icon: Star, label: '5-Star Experience', value: '4.9/5' },
 ]
 
-const quickTags = [
-  { label: '🔥 Char Dham 2026', href: '/tours/char-dham-yatra' },
-  { label: '🏔️ Spiti Valley', href: '/tours/spiti-valley-stargazing' },
-  { label: '🌸 Kashmir Valley', href: '/tours/kashmir-getaway' },
-  { label: '🕉️ Kedarnath Trek', href: '/tours/kedarnath-tungnath-dham' },
-]
-
 export default function HeroSection() {
+  const regions = useDestinations()
+  const quickTags = useTours().slice(0, 4).map(t => ({ label: t.name, href: `/tours/${t.slug}` }))
   const router = useRouter()
   const [destination, setDestination] = useState('')
   const [tourType, setTourType] = useState('')
@@ -29,19 +25,19 @@ export default function HeroSection() {
     e.preventDefault()
     let query = '/tours'
     const params = new URLSearchParams()
-    if (destination) params.append('dest', destination)
+    if (destination) params.append('destination', destination)
     if (tourType || activeTab !== 'all') params.append('type', tourType || activeTab)
     if (params.toString()) query += `?${params.toString()}`
     router.push(query)
   }
 
   return (
-    <section className="relative min-h-[96vh] flex items-center justify-center overflow-hidden pt-28 pb-20 bg-gradient-to-b from-[#fafcfb] via-white to-slate-50/50" id="hero">
-      {/* Hero Content */}
+    <section className="relative isolate flex items-center justify-center overflow-hidden pt-28 pb-10 sm:pt-32 bg-slate-900" id="hero">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "linear-gradient(180deg,rgba(7,21,37,.64),rgba(7,21,37,.77)),url('/travel/spiti.webp')" }} />
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Social Proof Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
@@ -53,30 +49,30 @@ export default function HeroSection() {
 
         {/* Headline */}
         <motion.h1
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-display leading-[1.1] tracking-tight text-slate-900"
-          initial={{ opacity: 0, y: 20 }}
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl font-bold font-display leading-[1.1] tracking-tight text-white"
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
         >
           Unforgettable Journeys
           <br />
-          <span className="gradient-text">Crafted for the Soul</span>
+          <span className="text-orange-200">Crafted for the Soul</span>
         </motion.h1>
 
         {/* Subtitle */}
         <motion.p
-          className="mt-6 text-base sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-normal"
-          initial={{ opacity: 0, y: 20 }}
+          className="mt-6 text-base sm:text-xl text-slate-100 max-w-3xl mx-auto leading-relaxed font-normal"
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
         >
-          Discover sacred pilgrimages, high-altitude starlit treks, and luxury mountain getaways — fully guided, 100% safe, and bespoke.
+          Discover sacred pilgrimages, high-altitude starlit treks, and luxury mountain getaways — with itineraries tailored by Kudratt Escapes.
         </motion.p>
 
         {/* Interactive Search Container */}
         <motion.div
           className="mt-10 max-w-4xl mx-auto"
-          initial={{ opacity: 0, y: 25 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
         >
@@ -117,10 +113,7 @@ export default function HeroSection() {
                     className="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none cursor-pointer"
                   >
                     <option value="">Where do you want to go?</option>
-                    <option value="Himalayas">Uttarakhand & Himalayas</option>
-                    <option value="Spiti Valley">Spiti & Himachal</option>
-                    <option value="Kashmir">Kashmir & Ladakh</option>
-                    <option value="Gujarat">Gujarat Sacred Trail</option>
+                    {regions.map(region => <option key={region.slug} value={region.slug}>{region.name}</option>)}
                   </select>
                 </div>
               </div>
@@ -159,11 +152,11 @@ export default function HeroSection() {
         {/* Quick Trending Tags */}
         <motion.div
           className="mt-5 flex flex-wrap items-center justify-center gap-2"
-          initial={{ opacity: 0, y: 15 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
         >
-          <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
+          <span className="text-xs font-semibold text-white flex items-center gap-1">
             <Flame className="w-3.5 h-3.5 text-orange-500" /> Trending Now:
           </span>
           {quickTags.map((tag) => (
@@ -179,8 +172,8 @@ export default function HeroSection() {
 
         {/* Stat Pills */}
         <motion.div
-          className="mt-14 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
-          initial={{ opacity: 0, y: 20 }}
+          className="mt-7 flex flex-wrap items-center justify-center gap-4 sm:gap-8"
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5, ease: 'easeOut' }}
         >
@@ -199,7 +192,7 @@ export default function HeroSection() {
         {/* Scroll Indicator */}
         <motion.div
           className="mt-10 flex justify-center"
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
         >

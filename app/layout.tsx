@@ -2,9 +2,6 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import WhatsAppButton from '@/components/layout/WhatsAppButton'
-import CookieConsent from '@/components/layout/CookieConsent'
-import AnimatedOrbs from '@/components/ui/AnimatedOrbs'
 
 export const metadata: Metadata = {
   title: {
@@ -43,7 +40,7 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
@@ -55,12 +52,9 @@ export default function RootLayout({
         <meta name="theme-color" content="#0a0e1a" />
       </head>
       <body className="min-h-screen bg-bg-base text-text-primary font-body antialiased">
-        <AnimatedOrbs />
         <Navbar />
-        <main className="relative z-10">{children}</main>
+        <main id="content">{children}</main>
         <Footer />
-        <WhatsAppButton />
-        <CookieConsent />
       </body>
     </html>
   )

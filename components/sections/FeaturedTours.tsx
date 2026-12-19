@@ -4,7 +4,7 @@ import { useState } from 'react'
 import TourCard from '@/components/ui/TourCard'
 import SectionHeading from '@/components/ui/SectionHeading'
 import GlassButton from '@/components/ui/GlassButton'
-import { getFeaturedTours } from '@/lib/tourData'
+import { useTours } from '@/components/TourCatalog'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const filterCategories = [
@@ -16,7 +16,7 @@ const filterCategories = [
 ]
 
 export default function FeaturedTours() {
-  const allFeatured = getFeaturedTours()
+  const allFeatured = useTours().filter(t => t.isFeatured)
   const [activeCategory, setActiveCategory] = useState('all')
 
   const filteredTours = activeCategory === 'all'
@@ -24,7 +24,7 @@ export default function FeaturedTours() {
     : allFeatured.filter((tour) => tour.type === activeCategory)
 
   return (
-    <section className="py-24 relative z-10 bg-slate-50/50" id="featured-tours">
+    <section className="py-12 sm:py-16 relative z-10 bg-slate-50/50" id="featured-tours">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Curated Collections"
@@ -59,7 +59,7 @@ export default function FeaturedTours() {
               <motion.div
                 key={tour.slug}
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}

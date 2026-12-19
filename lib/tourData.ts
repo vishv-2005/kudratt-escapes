@@ -1,6 +1,7 @@
 import { TourCardData } from '@/components/ui/TourCard'
 
 export interface TourPackage extends TourCardData {
+  itineraryUrl?: string
   fullDescription: string
   itinerary: { day: number; title: string; description: string }[]
   inclusions: string[]
@@ -10,17 +11,17 @@ export interface TourPackage extends TourCardData {
 }
 
 export const destinations = [
-  { name: 'Bali', slug: 'bali', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&h=400&fit=crop', count: 0 },
-  { name: 'Himachal Pradesh', slug: 'himachal-pradesh', image: 'https://images.unsplash.com/photo-1585516482738-c55cf93da393?w=600&h=400&fit=crop', count: 3 },
-  { name: 'Nepal', slug: 'nepal', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&h=400&fit=crop', count: 0 },
-  { name: 'North India', slug: 'north-india', image: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&h=400&fit=crop', count: 1 },
-  { name: 'Rajasthan', slug: 'rajasthan', image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&h=400&fit=crop', count: 1 },
-  { name: 'South India', slug: 'south-india', image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&h=400&fit=crop', count: 0 },
-  { name: 'Sri Lanka', slug: 'sri-lanka', image: 'https://images.unsplash.com/photo-1586394566602-f744ef950c02?w=600&h=400&fit=crop', count: 0 },
-  { name: 'Thailand', slug: 'thailand', image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&h=400&fit=crop', count: 0 },
-  { name: 'Uttarakhand', slug: 'uttarakhand', image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&h=400&fit=crop', count: 3 },
-  { name: 'Kashmir', slug: 'kashmir', image: 'https://images.unsplash.com/photo-1597074866923-dc0589150458?w=600&h=400&fit=crop', count: 1 },
-  { name: 'Gujarat', slug: 'gujarat', image: 'https://images.unsplash.com/photo-1609947017136-9ddb6c5d1583?w=600&h=400&fit=crop', count: 1 },
+  { name: 'Bali', slug: 'bali', image: '/travel/photo-1537996194471-e657df975ab4.webp', count: 0 },
+  { name: 'Himachal Pradesh', slug: 'himachal-pradesh', image: '/travel/spiti.webp', count: 3 },
+  { name: 'Nepal', slug: 'nepal', image: '/travel/photo-1544735716-392fe2489ffa.webp', count: 0 },
+  { name: 'North India', slug: 'north-india', image: '/travel/photo-1524492412937-b28074a5d7da.webp', count: 1 },
+  { name: 'Rajasthan', slug: 'rajasthan', image: '/travel/photo-1599661046289-e31897846e41.webp', count: 1 },
+  { name: 'South India', slug: 'south-india', image: '/travel/photo-1582510003544-4d00b7f74220.webp', count: 0 },
+  { name: 'Sri Lanka', slug: 'sri-lanka', image: '/travel/sri-lanka.webp', count: 0 },
+  { name: 'Thailand', slug: 'thailand', image: '/travel/photo-1528181304800-259b08848526.webp', count: 0 },
+  { name: 'Uttarakhand', slug: 'uttarakhand', image: '/travel/photo-1626621341517-bbf3d9990a23.webp', count: 3 },
+  { name: 'Kashmir', slug: 'kashmir', image: '/travel/kashmir.webp', count: 1 },
+  { name: 'Gujarat', slug: 'gujarat', image: '/travel/dwarka.webp', count: 1 },
 ]
 
 export const tourPackages: TourPackage[] = [
@@ -32,7 +33,7 @@ export const tourPackages: TourPackage[] = [
     duration: 'TBD',
     price: 5999,
     seatsAvailable: 25,
-    heroImage: 'https://images.unsplash.com/photo-1609947017136-9ddb6c5d1583?w=800&h=500&fit=crop',
+    heroImage: '/travel/dwarka.webp',
     shortDescription: 'Embrace a soulful journey through the land of legends with our Dwarka-Somnath Pilgrimage Package.',
     isFeatured: true,
     isPilgrimage: true,
@@ -47,8 +48,8 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Hotel accommodation', 'Daily breakfast', 'All transfers', 'Temple visit coordination', 'Tour guide'],
     exclusions: ['Airfare', 'Personal expenses', 'Entry fees at monuments', 'Travel insurance'],
     gallery: [
-      'https://images.unsplash.com/photo-1609947017136-9ddb6c5d1583?w=600&h=400&fit=crop',
-      'https://images.unsplash.com/photo-1621427244735-f5c7007cbae2?w=600&h=400&fit=crop',
+      '/travel/dwarka.webp',
+      '/travel/somnath.webp',
     ],
   },
   {
@@ -59,7 +60,7 @@ export const tourPackages: TourPackage[] = [
     duration: '7 Nights 8 Days',
     price: null,
     seatsAvailable: 25,
-    heroImage: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&h=500&fit=crop',
+    heroImage: '/travel/photo-1626621341517-bbf3d9990a23.webp',
     shortDescription: '2 Dham Yatra — Kedarnath and Badrinath. Spiritual devotion amidst breathtaking mountain landscapes.',
     isFeatured: true,
     isPilgrimage: true,
@@ -78,7 +79,7 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Accommodation', 'Daily meals', 'All transfers', 'Kedarnath trek guide', 'Temple VIP darshan assistance'],
     exclusions: ['Helicopter ride to Kedarnath', 'Pony/palki charges', 'Personal expenses', 'Travel insurance'],
     gallery: [
-      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&h=400&fit=crop',
+      '/travel/photo-1626621341517-bbf3d9990a23.webp',
     ],
   },
   {
@@ -89,7 +90,7 @@ export const tourPackages: TourPackage[] = [
     duration: '5 Nights 6 Days',
     price: 10499,
     seatsAvailable: 25,
-    heroImage: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&h=500&fit=crop',
+    heroImage: '/travel/photo-1626621341517-bbf3d9990a23.webp',
     shortDescription: 'Embark on a divine journey to the holy abode of Lord Shiva amidst the snow-capped Garhwal Himalayas.',
     isFeatured: true,
     isPilgrimage: true,
@@ -106,7 +107,7 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Hotel accommodation', 'Daily breakfast & dinner', 'All transfers', 'Trek guide', 'First aid kit'],
     exclusions: ['Helicopter ride', 'Pony charges', 'Lunch', 'Personal expenses', 'Travel insurance'],
     gallery: [
-      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&h=400&fit=crop',
+      '/travel/photo-1626621341517-bbf3d9990a23.webp',
     ],
   },
   {
@@ -117,7 +118,7 @@ export const tourPackages: TourPackage[] = [
     duration: '6 Nights 7 Days',
     price: 18000,
     seatsAvailable: 15,
-    heroImage: 'https://images.unsplash.com/photo-1585516482738-c55cf93da393?w=800&h=500&fit=crop',
+    heroImage: '/travel/spiti.webp',
     shortDescription: 'Unveil the secrets of the "Middle Land" with our 7-Day Spiti Valley Stargazing Expedition.',
     isFeatured: true,
     isPilgrimage: false,
@@ -135,8 +136,8 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Accommodation (hotels + camping)', 'All meals', 'Transport in tempo traveller', 'Stargazing equipment', 'Professional astronomer guide', 'Camping gear'],
     exclusions: ['Personal camera equipment', 'Extra snacks/drinks', 'Travel insurance', 'Tips'],
     gallery: [
-      'https://images.unsplash.com/photo-1585516482738-c55cf93da393?w=600&h=400&fit=crop',
-      'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&h=400&fit=crop',
+      '/travel/spiti.webp',
+      '/travel/photo-1519681393784-d120267933ba.webp',
     ],
   },
   {
@@ -147,7 +148,7 @@ export const tourPackages: TourPackage[] = [
     duration: 'TBD',
     price: null,
     seatsAvailable: 20,
-    heroImage: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&h=500&fit=crop',
+    heroImage: '/travel/photo-1524492412937-b28074a5d7da.webp',
     shortDescription: 'Experience the ultimate North Indian odyssey — from the Golden Temple to the snow-capped majesty of Manali.',
     isFeatured: false,
     isPilgrimage: false,
@@ -157,7 +158,7 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Accommodation', 'Daily breakfast', 'Transport', 'Sightseeing as per itinerary'],
     exclusions: ['Flights', 'Lunch & dinner', 'Adventure activities', 'Personal expenses'],
     gallery: [
-      'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&h=400&fit=crop',
+      '/travel/photo-1524492412937-b28074a5d7da.webp',
     ],
   },
   {
@@ -168,7 +169,7 @@ export const tourPackages: TourPackage[] = [
     duration: '5 Nights 6 Days',
     price: null,
     seatsAvailable: 20,
-    heroImage: 'https://images.unsplash.com/photo-1597074866923-dc0589150458?w=800&h=500&fit=crop',
+    heroImage: '/travel/kashmir.webp',
     shortDescription: 'Escape to the "Paradise on Earth" — Dal Lake, Gulmarg Gondola, Sonmarg meadows, and Pahalgam valleys.',
     isFeatured: true,
     isPilgrimage: false,
@@ -185,7 +186,7 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Houseboat + hotel stays', 'Daily breakfast & dinner', 'All transfers', 'Shikara ride', 'Sightseeing'],
     exclusions: ['Airfare', 'Gondola tickets', 'Pony rides', 'Adventure activities', 'Personal expenses'],
     gallery: [
-      'https://images.unsplash.com/photo-1597074866923-dc0589150458?w=600&h=400&fit=crop',
+      '/travel/kashmir.webp',
     ],
   },
   {
@@ -196,7 +197,7 @@ export const tourPackages: TourPackage[] = [
     duration: '4 Nights 5 Days',
     price: null,
     seatsAvailable: 20,
-    heroImage: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&h=500&fit=crop',
+    heroImage: '/travel/photo-1599661046289-e31897846e41.webp',
     shortDescription: 'Royal grandeur meets misty hill-station charm — City Palace, Lake Pichola, and Dilwara Temples.',
     isFeatured: false,
     isPilgrimage: false,
@@ -212,7 +213,7 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Hotel stays', 'Daily breakfast', 'AC transport', 'Sightseeing', 'Boat ride'],
     exclusions: ['Flights/train', 'Lunch & dinner', 'Entry fees', 'Personal expenses'],
     gallery: [
-      'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&h=400&fit=crop',
+      '/travel/photo-1599661046289-e31897846e41.webp',
     ],
   },
   {
@@ -223,7 +224,7 @@ export const tourPackages: TourPackage[] = [
     duration: '10 Nights 11 Days',
     price: null,
     seatsAvailable: 25,
-    heroImage: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&h=500&fit=crop',
+    heroImage: '/travel/photo-1626621341517-bbf3d9990a23.webp',
     shortDescription: 'The ultimate spiritual odyssey — Yamunotri, Gangotri, Kedarnath, and Badrinath in 11 divine days.',
     isFeatured: true,
     isPilgrimage: true,
@@ -245,7 +246,7 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Accommodation throughout', 'All meals', 'Transport', 'Trek guides', 'VIP darshan assistance', 'First aid'],
     exclusions: ['Helicopter rides', 'Pony/palki charges', 'Personal expenses', 'Travel insurance', 'Any item not mentioned'],
     gallery: [
-      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&h=400&fit=crop',
+      '/travel/photo-1626621341517-bbf3d9990a23.webp',
     ],
   },
   {
@@ -256,7 +257,7 @@ export const tourPackages: TourPackage[] = [
     duration: '5 Nights 6 Days',
     price: 7999,
     seatsAvailable: 25,
-    heroImage: 'https://images.unsplash.com/photo-1585516482738-c55cf93da393?w=800&h=500&fit=crop',
+    heroImage: '/travel/spiti.webp',
     shortDescription: 'Snow-capped mountains, river adventures, and the bohemian charm of Kasol — the perfect Himalayan escape.',
     isFeatured: false,
     isPilgrimage: false,
@@ -273,7 +274,7 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Accommodation', 'Daily breakfast', 'Transport', 'River rafting (1 session)', 'Camping gear'],
     exclusions: ['Adventure activity charges', 'Lunch & dinner', 'Personal expenses', 'Travel insurance'],
     gallery: [
-      'https://images.unsplash.com/photo-1585516482738-c55cf93da393?w=600&h=400&fit=crop',
+      '/travel/spiti.webp',
     ],
   },
   {
@@ -284,7 +285,7 @@ export const tourPackages: TourPackage[] = [
     duration: 'TBD',
     price: 6500,
     seatsAvailable: 25,
-    heroImage: 'https://images.unsplash.com/photo-1585516482738-c55cf93da393?w=800&h=500&fit=crop',
+    heroImage: '/travel/spiti.webp',
     shortDescription: 'Escape to the untouched beauty of Tirthan Valley and Jibhi — Himachal\'s best-kept secret.',
     isFeatured: false,
     isPilgrimage: false,
@@ -299,7 +300,7 @@ export const tourPackages: TourPackage[] = [
     inclusions: ['Homestay accommodation', 'Meals', 'Local transport', 'Bonfire'],
     exclusions: ['Travel to Aut', 'Fishing permits', 'Trekking gear', 'Personal expenses'],
     gallery: [
-      'https://images.unsplash.com/photo-1585516482738-c55cf93da393?w=600&h=400&fit=crop',
+      '/travel/spiti.webp',
     ],
   },
 ]

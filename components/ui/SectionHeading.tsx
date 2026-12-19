@@ -15,7 +15,7 @@ export default function SectionHeading({ title, subtitle, badge, children, align
   return (
     <motion.div
       className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''} mb-14`}
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.5, ease: 'easeOut' }}

@@ -5,12 +5,12 @@ import SectionHeading from '@/components/ui/SectionHeading'
 import { InstagramIcon } from '@/components/ui/Icons'
 
 const posts = [
-  { id: 1, image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=400&h=400&fit=crop', caption: 'Kedarnath Temple at sunrise 🙏' },
-  { id: 2, image: 'https://images.unsplash.com/photo-1585516482738-c55cf93da393?w=400&h=400&fit=crop', caption: 'Spiti Valley — where the road meets the sky 🏔️' },
-  { id: 3, image: 'https://images.unsplash.com/photo-1597074866923-dc0589150458?w=400&h=400&fit=crop', caption: 'Shikara ride on Dal Lake, Kashmir 🛶' },
-  { id: 4, image: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&h=400&fit=crop', caption: 'Golden Temple, Amritsar ✨' },
-  { id: 5, image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=400&h=400&fit=crop', caption: 'City Palace, Udaipur 🏰' },
-  { id: 6, image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=400&fit=crop', caption: 'Bali vibes 🌴' },
+  { id: 1, image: '/travel/photo-1626621341517-bbf3d9990a23.webp', caption: 'Kedarnath Temple at sunrise 🙏' },
+  { id: 2, image: '/travel/spiti.webp', caption: 'Spiti Valley — where the road meets the sky 🏔️' },
+  { id: 3, image: '/travel/kashmir.webp', caption: 'Shikara ride on Dal Lake, Kashmir 🛶' },
+  { id: 4, image: '/travel/photo-1524492412937-b28074a5d7da.webp', caption: 'Golden Temple, Amritsar ✨' },
+  { id: 5, image: '/travel/photo-1599661046289-e31897846e41.webp', caption: 'City Palace, Udaipur 🏰' },
+  { id: 6, image: '/travel/photo-1537996194471-e657df975ab4.webp', caption: 'Bali vibes 🌴' },
 ]
 
 export default function InstagramFeed() {
@@ -31,7 +31,7 @@ export default function InstagramFeed() {
               target="_blank"
               rel="noopener noreferrer"
               className="group relative aspect-square rounded-xl overflow-hidden"
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={false}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}

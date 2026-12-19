@@ -51,7 +51,7 @@ export default function HowItWorks() {
                 <step.icon className={`w-8 h-8 ${step.color}`} />
               </div>
 
-              <h3 className="text-white font-semibold text-xl mb-3">{step.title}</h3>
+              <h3 className="text-slate-900 font-semibold text-xl mb-3">{step.title}</h3>
               <p className="text-text-secondary text-sm leading-relaxed">{step.description}</p>
 
               {/* Connector arrow (only between steps, desktop) */}

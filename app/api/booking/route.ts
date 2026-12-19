@@ -1,74 +1,40 @@
-import { NextResponse } from 'next/server'
+import { z } from 'zod'
+import { Resend } from 'resend'
+import { createClient } from '@supabase/supabase-js'
+import { saveLocally } from '@/lib/local-submissions'
+
+const optional = z.string().trim().max(5000).optional()
+const inquiry = z.object({
+  name: z.string().trim().min(2).max(150), phone: z.string().trim().min(10).max(40),
+  email: z.string().trim().email().max(254), tourName: optional, travelDate: optional,
+  groupSize: optional, specialRequests: optional,
+})
+const fail = (error: string, status: number) => Response.json({ error }, { status })
 
 export async function POST(request: Request) {
+  if (!request.headers.get('content-type')?.includes('application/json')) return fail('Send a booking inquiry as JSON.', 415)
+  const result = inquiry.safeParse(await request.json().catch(() => null))
+  if (!result.success) return fail('Check your contact details and shorten long entries.', 400)
+  const data = result.data
+  let delivered = false
   try {
-    const body = await request.json()
-    const { name, email, phone, tourName, travelDate, groupSize, specialRequests } = body
-
-    // Validate required fields
-    if (!name || !email || !phone) {
-      return NextResponse.json({ error: 'Name, email, and phone are required' }, { status: 400 })
+    if (process.env.RESEND_API_KEY) {
+      const response = await new Resend(process.env.RESEND_API_KEY).emails.send({
+        from: process.env.INQUIRY_FROM || 'bookings@kudrattescapes.com',
+        to: process.env.INQUIRY_TO || 'kudratttravels@gmail.com', replyTo: data.email,
+        subject: 'Trip inquiry — ' + data.name,
+        text: Object.entries(data).map(([key, value]) => key + ': ' + value).join('\n'),
+      })
+      delivered = !response.error
     }
-
-    // Log the booking inquiry (always works)
-    console.log('📩 New Booking Inquiry:', { name, email, phone, tourName, travelDate, groupSize, specialRequests, timestamp: new Date().toISOString() })
-
-    // Try Supabase if configured
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-    if (supabaseUrl && supabaseKey) {
-      try {
-        const { createClient } = await import('@supabase/supabase-js')
-        const supabase = createClient(supabaseUrl, supabaseKey)
-
-        await supabase.from('bookings').insert({
-          name,
-          email,
-          phone,
-          tour_name: tourName || null,
-          travel_date: travelDate || null,
-          group_size: groupSize || null,
-          special_requests: specialRequests || null,
-          created_at: new Date().toISOString(),
-        })
-      } catch (dbError) {
-        console.warn('Supabase insert failed (continuing):', dbError)
-      }
+    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
+      const { error } = await db.from('bookings').insert({ name: data.name, email: data.email, phone: data.phone,
+        tour_name: data.tourName || null, travel_date: data.travelDate || null, group_size: data.groupSize || null,
+        special_requests: data.specialRequests || null, created_at: new Date().toISOString() })
+      delivered ||= !error
     }
-
-    // Try Resend email if configured
-    const resendKey = process.env.RESEND_API_KEY
-    if (resendKey) {
-      try {
-        const { Resend } = await import('resend')
-        const resend = new Resend(resendKey)
-
-        await resend.emails.send({
-          from: 'Kudratt Escapes <bookings@kudrattescapes.com>',
-          to: 'kudratttravels@gmail.com',
-          subject: `New Booking Inquiry: ${tourName || 'General Inquiry'} — ${name}`,
-          html: `
-            <h2>New Booking Inquiry</h2>
-            <table style="border-collapse: collapse; width: 100%;">
-              <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Name</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${name}</td></tr>
-              <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Email</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${email}</td></tr>
-              <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Phone</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${phone}</td></tr>
-              <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Tour</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${tourName || 'Not specified'}</td></tr>
-              <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Travel Date</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${travelDate || 'Not specified'}</td></tr>
-              <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Group Size</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${groupSize || 'Not specified'}</td></tr>
-              <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Special Requests</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${specialRequests || 'None'}</td></tr>
-            </table>
-          `,
-        })
-      } catch (emailError) {
-        console.warn('Resend email failed (continuing):', emailError)
-      }
-    }
-
-    return NextResponse.json({ success: true, message: 'Inquiry received' })
-  } catch (error) {
-    console.error('Booking API error:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
+    if (!delivered) delivered = await saveLocally('inquiries', { ...data, received: new Date().toISOString() })
+  } catch { /* Return the confirmed delivery state below. */ }
+  return delivered ? Response.json({ success: true }) : fail('Inquiry delivery is unavailable. Please contact us directly.', 503)
 }
